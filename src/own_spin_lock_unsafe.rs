@@ -1,13 +1,11 @@
-#![allow(unused)]
-use std::sync::Mutex;
 use std::{
-    cell::{Cell, LazyCell, OnceCell, Ref, RefCell, UnsafeCell},
-    ops::{Add, Sub},
+    cell::UnsafeCell,
     sync::atomic::{
-        self, AtomicBool, AtomicPtr,
+        AtomicBool,
         Ordering::{Acquire, Relaxed, Release},
     },
 };
+#[allow(unused)]
 unsafe fn get_mut<T>(ptr: &UnsafeCell<T>) -> &mut T {
     unsafe { &mut *ptr.get() }
 }

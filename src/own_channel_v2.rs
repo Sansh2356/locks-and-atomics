@@ -5,8 +5,7 @@ use std::sync::atomic::{
     AtomicBool,
     Ordering::{Acquire, Relaxed, Release},
 };
-#[allow(unused)]
-use std::thread::{self, Thread};
+use std::thread;
 
 pub struct Channel<T> {
     data: UnsafeCell<MaybeUninit<T>>,

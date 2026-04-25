@@ -6,6 +6,7 @@ use std::{
         Ordering::{Acquire, Release},
     },
 };
+#[allow(unused)]
 unsafe fn get_mut<T>(ptr: &UnsafeCell<T>) -> &mut T {
     unsafe { &mut *ptr.get() }
 }
